@@ -8,7 +8,7 @@ Original file is located at
 """
 
 import pandas as pd
-import random   Nessrine
+import random   
 
 df = pd.read_csv("Titanic-Dataset-clean.csv")
 
@@ -21,3 +21,5 @@ print("Sex :", sexe)
 print("Embarked :", port)
 print("Pclass :", classe)
 print("Survived :", survie)
+
+Lina 
