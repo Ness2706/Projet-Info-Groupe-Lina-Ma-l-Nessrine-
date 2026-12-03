@@ -1,15 +1,19 @@
 # -*- coding: utf-8 -*-
 
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import KNeighborsClassifier
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import train_test_split
 
-df = pd.read_csv("Titanic-Dataset-clean.csv")
+#importation de la base de données Titanic
 
-X_train, X_test, y_train, y_test = train_test_split(df.drop("Survived", axis=1), df["Survived"], test_size=0.2, random_state=42)
+titanic = sns.load_dataset("titanic")
+#df = pd.read_csv("Titanic-Dataset-clean.csv")
 
-model = RandomForestClassifier(n_estimators=100, random_state=42)
+#séparation de la base de données en données d'entraînement et de test
+X_train, X_test, y_train, y_test = train_test_split(titanic.drop("Survived", axis=1), titanic["Survived"], test_size=0.2, random_state=42)
+
+model = KNeighborsClassifier(n_neighbors=5)
 model.fit(X_train, y_train)
 
 
@@ -21,7 +25,7 @@ model.fit(X_train, y_train)
 
 #print("Sex :", sexe)
 #print("Embarked :", port)
-#print("Pclass :", classe)
+#print("Pclass :", classe)   
 #print("Survived :", survie)
 
 #Lina"
