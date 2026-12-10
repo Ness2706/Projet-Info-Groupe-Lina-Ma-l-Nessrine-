@@ -28,4 +28,3 @@ model.fit(X_train, y_train)
 #print("Pclass :", classe)   
 #print("Survived :", survie)
 
-#Lina"
