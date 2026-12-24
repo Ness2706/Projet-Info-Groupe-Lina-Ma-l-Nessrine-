@@ -1,19 +1,19 @@
 # -*- coding: utf-8 -*-
 
 import pandas as pd
-from sklearn.ensemble import KNeighborsClassifier
+from sklearn.svm import LinearSVC
 from sklearn.metrics import accuracy_score
 from sklearn.model_selection import train_test_split
-
+import seaborn as sns
 #importation de la base de données Titanic
 
 titanic = sns.load_dataset("titanic")
 #df = pd.read_csv("Titanic-Dataset-clean.csv")
 
 #séparation de la base de données en données d'entraînement et de test
-X_train, X_test, y_train, y_test = train_test_split(titanic.drop("Survived", axis=1), titanic["Survived"], test_size=0.2, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(titanic.drop("survived", axis=1), titanic["survived"], test_size=0.2, random_state=42)
 
-model = KNeighborsClassifier(n_neighbors=5)
+model = LinearSVC()
 model.fit(X_train, y_train)
 
 
