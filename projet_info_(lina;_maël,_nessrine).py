@@ -1,30 +1,38 @@
-# -*- coding: utf-8 -*-
 
+# %% Imports
+#cellule pour importer importer
 import pandas as pd
-from sklearn.svm import LinearSVC
-from sklearn.metrics import accuracy_score
+import numpy as np
 from sklearn.model_selection import train_test_split
-import seaborn as sns
-#importation de la base de données Titanic
+from sklearn.svm import LinearSVC
 
-titanic = sns.load_dataset("titanic")
-#df = pd.read_csv("Titanic-Dataset-clean.csv")
+df = pd.read_csv('Titanic-Dataset.csv')
+df.head(10)
 
-#séparation de la base de données en données d'entraînement et de test
-X_train, X_test, y_train, y_test = train_test_split(titanic.drop("survived", axis=1), titanic["survived"], test_size=0.2, random_state=42)
+#%% 
+df=df.drop(["Name", "Ticket","Fare","Cabin","PassengerId"],axis=1) #pour que ca marche importer numpy
+df.head(10)
 
-model = LinearSVC()
-model.fit(X_train, y_train)
+#%%
+df.isnull().sum() #nombre de données qui manque dans chaque categorie
 
+#%%
+df["Embarked"] = df["Embarked"].fillna(df["Embarked"].mode()[0]) # on remplace les 2 valeures qui manque pour embarked par la lettre la plus frequante et si ya egalité on prend la premiere d'où le [0]
+df["Age"] = df ["Age"].fillna(df["Age"].mean())
+df.head(10)
 
+#%%
+print(df.loc[[61, 829]]) # pour verifier que les données manquantes on bien ete completees
+print(df.loc[[5, 17, 19], "Age"]) # pour l'age on verifie juste pour les 3 premier passagers qui n'avaient pas d'age, ils ont le meme age qui est la moyenne de tous les ages donc on peut considerer qyue ca a marché pour les 177 passagers
 
-#sexe = random.choice(list(df["Sex"]))
-#port = random.choice(list(df["Embarked"]))
-#classe = random.choice(list(df["Pclass"]))
-#survie = random.choice(list(df["Survived"]))
+#%%
+df["Sex"] = df["Sex"].map({"male": 0, "female": 1}) #on transforme les valeurs string en int 
+df["Embarked"] = df["Embarked"].map({"S": 0, "C": 1, "Q": 2})
+df.head(15)
 
-#print("Sex :", sexe)
-#print("Embarked :", port)
-#print("Pclass :", classe)   
-#print("Survived :", survie)
+#%%
+X=df[["Sex","Age","SibSp","Parch","Pclass"]] #importer le model sklearn en haut, on commence le modele
+y=df["Survived"]
 
+X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.20, random_state=42
+)
